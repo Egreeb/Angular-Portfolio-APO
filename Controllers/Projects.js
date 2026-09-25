@@ -17,11 +17,11 @@ export const getAllProjects = async(req,res)=>{
 
 // ADD PROJECTS
 export const addProject = async(req,res)=>{
-    const {projectTitle,category,slug,projectImg,projectShortDesc,projectLongDesc} = req.body
-    if (projectTitle == "" || category == "" || slug == "" || projectImg == "" || projectShortDesc == "" || projectLongDesc == "") return res.json({msg:'Feilds Can Not be Left Emtpy', success:false})    
+    const {projectTitle,category,slug,projectImg,projectUrl,projectShortDesc,projectLongDesc} = req.body
+    if (projectTitle == "" || category == "" || slug == "" || projectImg == "" || projectUrl == "" || projectShortDesc == "" || projectLongDesc == "") return res.json({msg:'Feilds Can Not be Left Emtpy', success:false})    
         let projects = await ProjectsDb.findOne({projectTitle})      
     if(projects)  return res.json({msg: `${projectTitle} Already Exist Please add another Project`, success:false})    
-        projects = await ProjectsDb.create({projectTitle,category,slug,projectImg,projectShortDesc,projectLongDesc})
+        projects = await ProjectsDb.create({projectTitle,category,slug,projectImg,projectUrl,projectShortDesc,projectLongDesc})
     res.json({msg:`${projectTitle} Project Added Successfully`, success:true})
 }
 
@@ -38,12 +38,12 @@ export const getProjectByid = async(req,res)=>{
 
 export const updateProject = async(req,res)=>{
     const id = req.params.id
-    const {projectTitle,category,projectImg,slug,projectShortDesc,projectLongDesc} = req.body
-    if (projectTitle == "" || slug == "" || category == "" || projectImg == "" || projectShortDesc == "" || projectLongDesc == "") return res.json({msg:'Feilds Can Not be Left Emtpy', success:false})
+    const {projectTitle,category,projectImg,projectUrl,slug,projectShortDesc,projectLongDesc} = req.body
+    if (projectTitle == "" || slug == "" || category == "" || projectImg == "" || projectUrl == "" || projectShortDesc == "" || projectLongDesc == "") return res.json({msg:'Feilds Can Not be Left Emtpy', success:false})
         let projects = await ProjectsDb.findByIdAndUpdate(
     id,
     {
-       projectTitle,category,slug,projectImg,projectShortDesc,projectLongDesc 
+       projectTitle,category,slug,projectImg,projectUrl,projectShortDesc,projectLongDesc 
     },
     {new:true}
         )

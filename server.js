@@ -27,7 +27,7 @@ mongoose.connect(
 // MAKING API ENDPOINTS
 app.get('/', (req,res)=>{
     res.json({
-        message:'Homepage',
+        message:'This is homepage Please type ../api',
         success:true,
     })
 })

@@ -5,6 +5,7 @@ const projectSchema = new mongoose.Schema({
     category:{type:String, require:true},
     slug:{type:String, require:true},
     projectImg:{type:String, require:true},
+    projectUrl:{type:String, require:true},
     projectShortDesc:{type:String, require:true},
     projectLongDesc:{type:String, require:true},
     isActive:{type:Boolean, default:true},
